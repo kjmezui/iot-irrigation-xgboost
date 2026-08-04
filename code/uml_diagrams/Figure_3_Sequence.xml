@@ -1,0 +1,213 @@
+<mxGraphModel dx="847" dy="526" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-79" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;       fontSize=15;fontStyle=2;whiteSpace=wrap;fontSize=14;" value="Fig. 3. Sequence Diagram — Complete Irrigation Decision Cycle" vertex="1">
+      <mxGeometry height="30" width="1400" x="200" y="10" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-80" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f6f7;strokeColor=#1a1a2e;       strokeWidth=2;fontSize=14;fontStyle=1;" value="User" vertex="1">
+      <mxGeometry height="50" width="130" x="40" y="50" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-81" edge="1" parent="1" source="82h7_F-Qa43Whc-yxDIk-80" style="endArrow=none;dashed=1;html=1;strokeColor=#95a5a6;strokeWidth=1.5;       dashPattern=8 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=14;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="105" y="1300" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-82" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f6f7;strokeColor=#1a1a2e;       strokeWidth=2;fontSize=12;" value="&lt;b&gt;Arduino Uno R4&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#555555&#39; style=&#39;font-size:10px&#39;&gt;USB Serial 9,600 baud&lt;/font&gt;" vertex="1">
+      <mxGeometry height="50" width="150" x="240" y="50" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-83" edge="1" parent="1" source="82h7_F-Qa43Whc-yxDIk-82" style="endArrow=none;dashed=1;html=1;strokeColor=#95a5a6;strokeWidth=1.5;dashPattern=8 4;fontSize=14;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="315" y="1300" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-84" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f6f7;strokeColor=#1a1a2e;       strokeWidth=2;fontSize=14;" value="&lt;b&gt;Edge Server&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;PC / Laptop — FastAPI&lt;/font&gt;" vertex="1">
+      <mxGeometry height="50" width="160" x="460" y="50" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-85" edge="1" parent="1" source="82h7_F-Qa43Whc-yxDIk-84" style="endArrow=none;dashed=1;html=1;strokeColor=#95a5a6;strokeWidth=1.5;dashPattern=8 4;fontSize=14;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="540" y="1300" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-86" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4ecf7;strokeColor=#7d3c98;       strokeWidth=2;fontSize=14;" value="&lt;b&gt;Weather API&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#7d3c98&quot;&gt;OpenWeatherMap&lt;/font&gt;" vertex="1">
+      <mxGeometry height="50" width="150" x="700" y="50" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-87" edge="1" parent="1" source="82h7_F-Qa43Whc-yxDIk-86" style="endArrow=none;dashed=1;html=1;strokeColor=#95a5a6;strokeWidth=1.5;dashPattern=8 4;fontSize=14;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="775" y="1300" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-88" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5f5e3;strokeColor=#1e8449;       strokeWidth=2;fontSize=14;" value="&lt;b&gt;XGBoost Model&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#1e8449&quot;&gt;model_xgboost.pkl&lt;/font&gt;" vertex="1">
+      <mxGeometry height="50" width="160" x="940" y="50" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-89" edge="1" parent="1" source="82h7_F-Qa43Whc-yxDIk-88" style="endArrow=none;dashed=1;html=1;strokeColor=#95a5a6;strokeWidth=1.5;dashPattern=8 4;fontSize=14;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1020" y="1300" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-90" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fadbd8;strokeColor=#c0392b;       strokeWidth=2;fontSize=14;" value="&lt;b&gt;Actuator&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#c0392b&quot;&gt;Relay — pin 10&lt;/font&gt;" vertex="1">
+      <mxGeometry height="50" width="150" x="1200" y="50" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-91" edge="1" parent="1" source="82h7_F-Qa43Whc-yxDIk-90" style="endArrow=none;dashed=1;html=1;strokeColor=#95a5a6;strokeWidth=1.5;dashPattern=8 4;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1275" y="1300" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-92" parent="1" style="points=[[0,0],[0.05,0],[0.05,1],[1,1],[1,0]];       shape=mxgraph.uml.frame_2;whiteSpace=wrap;html=1;       fillColor=#e8daef;strokeColor=#8e44ad;strokeWidth=2;       dashed=1;dashPattern=8 4;opacity=20;fontSize=14;" value="" vertex="1">
+      <mxGeometry height="780" width="1380" x="40" y="220" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-93" parent="1" style="text;html=1;strokeColor=none;fillColor=#e8daef;       align=left;fontSize=13;fontStyle=1;fillColor=#8e44ad;       fontColor=#ffffff;" value="alt" vertex="1">
+      <mxGeometry height="22" width="40" x="42" y="222" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-94" parent="1" style="text;html=1;strokeColor=none;fillColor=none;       align=left;fontSize=14;fontStyle=3;fontColor=#8e44ad;" value="[irrigation required = true : soil_moisture &amp;lt; 30% AND no rain forecast]" vertex="1">
+      <mxGeometry height="20" width="600" x="90" y="235" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-95" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#8e44ad;strokeWidth=1;dashPattern=4 2;fontSize=14;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="40" y="900" as="sourcePoint" />
+        <mxPoint x="1420" y="900" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-96" parent="1" style="text;html=1;strokeColor=none;fillColor=none;       align=left;fontSize=14;fontStyle=3;fontColor=#8e44ad;" value="[else: soil_moisture ≥ 30% OR rain forecast → SKIP, no actuation]" vertex="1">
+      <mxGeometry height="20" width="500" x="90" y="905" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-97" parent="1" style="fillColor=#d6eaf8;strokeColor=#3498db;strokeWidth=2;" value="" vertex="1">
+      <mxGeometry height="60" width="14" x="308" y="160" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-98" parent="1" style="fillColor=#d6eaf8;strokeColor=#3498db;strokeWidth=2;" value="" vertex="1">
+      <mxGeometry height="560" width="14" x="533" y="270" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-99" parent="1" style="fillColor=#d6eaf8;strokeColor=#3498db;strokeWidth=2;" value="" vertex="1">
+      <mxGeometry height="50" width="14" x="768" y="310" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-100" parent="1" style="fillColor=#d6eaf8;strokeColor=#3498db;strokeWidth=2;" value="" vertex="1">
+      <mxGeometry height="55" width="14" x="1013" y="390" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-101" parent="1" style="fillColor=#d6eaf8;strokeColor=#3498db;strokeWidth=2;" value="" vertex="1">
+      <mxGeometry height="75" width="14" x="308" y="530" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-102" parent="1" style="fillColor=#fadbd8;strokeColor=#c0392b;strokeWidth=2;" value="" vertex="1">
+      <mxGeometry height="50" width="14" x="1268" y="565" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-103" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1a1a2e;strokeWidth=2;       endArrow=block;endFill=1;fontSize=14;fontStyle=1;       exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="1: startCycle()">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="170" y="160" as="sourcePoint" />
+        <mxPoint x="308" y="160" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-104" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1a1a2e;strokeWidth=2;       endArrow=block;endFill=1;fontSize=14;fontStyle=3;       exitX=1;exitY=0.5;entryX=1;entryY=0.5;" value="2: readSensors() — A1(soil), pin7(DHT11), A2(water)">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="370" y="190" />
+          <mxPoint x="370" y="210" />
+        </Array>
+        <mxPoint x="322" y="190" as="sourcePoint" />
+        <mxPoint x="322" y="210" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-105" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1a1a2e;strokeWidth=2;       endArrow=block;endFill=1;fontSize=14;fontStyle=1;" value="3: sendData(JSON) — USB Serial 9,600 baud">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="315" y="270" as="sourcePoint" />
+        <mxPoint x="533" y="270" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-106" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7d3c98;strokeWidth=2;       endArrow=block;endFill=1;fontSize=14;fontStyle=1;" value="4: GET /data/2.5/forecast (HTTPS)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="547" y="310" as="sourcePoint" />
+        <mxPoint x="768" y="310" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-107" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7f8c8d;strokeWidth=1.5;       dashed=1;endArrow=open;endFill=0;fontSize=14;fontStyle=3;" value="5: JSON(forecasts, precipitation, humidity)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="768" y="355" as="sourcePoint" />
+        <mxPoint x="547" y="355" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-108" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e8449;strokeWidth=2;       endArrow=block;endFill=1;fontSize=14;fontStyle=1;" value="6: predict(sensorData, weatherData)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="547" y="390" as="sourcePoint" />
+        <mxPoint x="1013" y="390" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-109" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e8449;strokeWidth=1.5;       dashed=1;endArrow=open;endFill=0;fontSize=14;fontStyle=3;" value="7: IrrigationDecision(action, confidence, duration, volume)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1013" y="440" as="sourcePoint" />
+        <mxPoint x="547" y="440" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-110" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1a1a2e;strokeWidth=2;       endArrow=block;endFill=1;fontSize=14;fontStyle=3;" value="8: generateDecision() — persist to SQLite">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="600" y="480" />
+          <mxPoint x="600" y="510" />
+        </Array>
+        <mxPoint x="547" y="480" as="sourcePoint" />
+        <mxPoint x="547" y="510" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-111" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1a1a2e;strokeWidth=2;       endArrow=block;endFill=1;fontSize=14;fontStyle=1;" value="9: irrigationCommand(decision) — USB Serial">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="533" y="530" as="sourcePoint" />
+        <mxPoint x="322" y="530" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-112" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#c0392b;strokeWidth=2;       endArrow=block;endFill=1;fontSize=14;fontStyle=1;" value="10: activateValve(duration) — GPIO pin 10">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="315" y="565" as="sourcePoint" />
+        <mxPoint x="1268" y="565" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-113" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#c0392b;strokeWidth=1.5;       dashed=1;endArrow=open;endFill=0;fontSize=14;fontStyle=3;" value="11: confirmation(state=ACTIVE)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1268" y="610" as="sourcePoint" />
+        <mxPoint x="315" y="610" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-114" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7f8c8d;strokeWidth=1.5;       dashed=1;endArrow=open;endFill=0;fontSize=14;fontStyle=3;" value="12: actuatorStatus(OK)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="322" y="650" as="sourcePoint" />
+        <mxPoint x="533" y="650" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-115" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7f8c8d;strokeWidth=1.5;       dashed=1;endArrow=open;endFill=0;fontSize=14;fontStyle=3;" value="13: [WebSocket async] notification(irrigationActive, duration)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="533" y="700" as="sourcePoint" />
+        <mxPoint x="170" y="700" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-116" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1a1a2e;strokeWidth=2;       endArrow=block;endFill=1;fontSize=14;fontStyle=3;" value="14: persistHistory(decision) — SQLite">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="600" y="745" />
+          <mxPoint x="600" y="770" />
+        </Array>
+        <mxPoint x="547" y="745" as="sourcePoint" />
+        <mxPoint x="547" y="770" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-117" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7f8c8d;strokeWidth=1.5;       dashed=1;endArrow=open;endFill=0;fontSize=14;fontStyle=3;" value="15: [WebSocket async] updateDashboard()">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="533" y="950" as="sourcePoint" />
+        <mxPoint x="170" y="950" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-118" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;       strokeColor=#dee2e6;strokeWidth=1;" value="" vertex="1">
+      <mxGeometry height="112" width="1246" x="70" y="1050" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-119" parent="1" style="text;html=1;strokeColor=none;fillColor=none;       align=left;fontSize=14;fontStyle=1;" value="Legend" vertex="1">
+      <mxGeometry height="20" width="80" x="98" y="1060.5" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-120" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;" value="→ Synchronous message (solid arrow)" vertex="1">
+      <mxGeometry height="20" width="280" x="240" y="1080.5" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-121" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;" value="⇢ Return / async message (dashed arrow)" vertex="1">
+      <mxGeometry height="20" width="300" x="240" y="1111.5" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-122" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;" value="▌ Activation bar (object processing)" vertex="1">
+      <mxGeometry height="20" width="280" x="728" y="1080.5" as="geometry" />
+    </mxCell>
+    <mxCell id="82h7_F-Qa43Whc-yxDIk-123" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;" value="alt [ ] Combined fragment — alternative branch (UML 2.5)" vertex="1">
+      <mxGeometry height="20" width="410" x="728" y="1111.5" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

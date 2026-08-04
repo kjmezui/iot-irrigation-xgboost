@@ -1,0 +1,376 @@
+                    -----------FICHE DE DONNEES COLLLECTEES APRES PLUSIEURS TESTS--------------------
+ 
+1- PROTOTYPE
+
+J'ai effectué plusieurs tests avec mon prototype afin de collecter suffisamment de données pour entraîner un modèle de machine learning.
+
+
+== ETAT SYSTEME ====  (test 1)
+Humidite du sol: 0 %
+→ Sol sec, arrosage ON
+Valeur brute capteur eau : 282
+Niveau d'eau : Moitie
+→ Réservoir à moitié rempli
+Température : 22.20 °C
+→ Température bonne pour irriguer
+Humidité de l'air : 43.00 %
+→ Humidité de l'air OK
+Pompe : ACTIVE
+
+
+==== ETAT SYSTEME ==== (test 2)
+Humidite du sol: 46 %
+→ Sol optimal, arrosage OFF
+Valeur brute capteur eau : 8
+Niveau d'eau : Non connecte
+→ Capteur non connecte ou a l'air libre
+Température : 22.00 °C
+→ Température bonne pour irriguer
+Humidité de l'air : 44.00 %
+→ Humidité de l'air OK
+Pompe : INACTIVE
+
+
+==== ETAT SYSTEME ==== (test 3)
+Humidite du sol: 90 %
+→ Sol humide, arrosage OFF
+Valeur brute capteur eau : 290
+Niveau d'eau : Moitie
+→ Réservoir à moitié rempli
+Température : 22.50 °C
+→ Température bonne pour irriguer
+Humidité de l'air : 44.00 %
+→ Humidité de l'air OK
+Pompe : INACTIVE
+
+
+==== ETAT SYSTEME ==== (test 4)
+Humidite du sol: 69 %
+→ Sol optimal, arrosage OFF
+Valeur brute capteur eau : 315
+Niveau d'eau : Moitie
+→ Réservoir à moitié rempli
+Température : 22.50 °C
+→ Température bonne pour irriguer
+Humidité de l'air : 43.00 %
+→ Humidité de l'air OK
+Pompe : INACTIVE
+
+=== ETAT SYSTEME ==== (test 5)
+Humidite du sol: 0 %
+→ Sol sec, arrosage ON
+Valeur brute capteur eau : 313
+Niveau d'eau : Moitie
+→ Réservoir à moitié rempli
+Température : 22.30 °C
+→ Température bonne pour irriguer
+Humidité de l'air : 42.00 %
+→ Humidité de l'air OK
+Pompe : ACTIVE
+
+
+
+Pompe : INACTIVE (test 6)
+
+==== ETAT SYSTEME ====
+Humidite du sol: 56 %
+→ Sol optimal, arrosage OFF
+Valeur brute capteur eau : 416
+Niveau d'eau : Plein
+→ Réservoir plein
+Température : 22.80 °C
+→ Température bonne pour irriguer
+Humidité de l'air : 42.00 %
+→ Humidité de l'air OK
+Pompe : INACTIVE
+
+-----------------------------------------
+voici le programme Arduino  qui donne ces resultats
+
+#include <LiquidCrystal.h>
+#include <DHT.h>
+
+// LCD (RS, E, D4, D5, D6, D7)
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+// Capteurs
+const int capteurHumidite = A1;
+const int capteurNiveauEau = A2;
+const int relais = 10;
+
+// DHT11
+#define DHTPIN 7
+#define DHTTYPE DHT11
+DHT dht(DHTPIN, DHTTYPE);
+
+// Seuils humidité sol
+const int seuilSec = 750;
+const int seuilHumide = 400;
+
+int valeurHumidite = 0;
+int valeurEau = 0;
+
+unsigned long dernierAffichageLCD = 0;
+unsigned long dernierAffichageSerial = 0;
+int modeAffichage = 0; // 0 = humidité + eau, 1 = température + humidité air
+
+void setup() {
+  Serial.begin(9600);
+  lcd.begin(16, 2);
+  lcd.print("Irrigation Init");
+  pinMode(relais, OUTPUT);
+  digitalWrite(relais, HIGH); // Pompe éteinte au départ
+  dht.begin();
+
+  delay(2000);
+  lcd.clear();
+  lcd.print("Systeme Pret");
+  delay(4000);
+}
+
+void loop() {
+  valeurHumidite = analogRead(capteurHumidite);
+  valeurEau = analogRead(capteurNiveauEau);
+
+  int pourcentageHumidite = map(valeurHumidite, seuilSec, seuilHumide, 0, 100);
+  pourcentageHumidite = constrain(pourcentageHumidite, 0, 100);
+
+  // Seuils niveau eau ajustés d'après tes mesures
+  String etatEau;
+  if (valeurEau < 20) {
+    etatEau = "Non connecte";
+  } else if (valeurEau < 260) {
+    etatEau = "Vide";
+  } else if (valeurEau < 320) {
+    etatEau = "Moitie";
+  } else {
+    etatEau = "Plein";
+  }
+
+  float temperature = dht.readTemperature();
+  float humiditeAir = dht.readHumidity();
+
+  String etatSol, etatPompe;
+
+  if (pourcentageHumidite < 30) {
+    digitalWrite(relais, LOW);
+    etatSol = "sec";
+    etatPompe = "ON";
+  } else if (pourcentageHumidite <= 70) {
+    digitalWrite(relais, HIGH);
+    etatSol = "optimal";
+    etatPompe = "OFF";
+  } else {
+    digitalWrite(relais, HIGH);
+    etatSol = "humide";
+    etatPompe = "OFF";
+  }
+
+  // Affichage LCD
+  if (millis() - dernierAffichageLCD > 4000) {
+    lcd.clear();
+
+    if (modeAffichage == 0) {
+      lcd.setCursor(0, 0);
+      lcd.print("Hs=");
+      lcd.print(pourcentageHumidite);
+      lcd.print("% ");
+      lcd.print("sol ");
+      lcd.print(etatSol);
+
+      lcd.setCursor(0, 1);
+      lcd.print("eau: ");
+      lcd.print(etatEau);
+
+    } else if (modeAffichage == 1) {
+      lcd.setCursor(0, 0);
+      lcd.print("Temp.air: ");
+      if (!isnan(temperature)) {
+        lcd.print((int)temperature);
+        lcd.print((char)223);
+        lcd.print("C");
+      } else {
+        lcd.print("Erreur");
+      }
+
+      lcd.setCursor(0, 1);
+      lcd.print("H.air: ");
+      if (!isnan(humiditeAir)) {
+        lcd.print((int)humiditeAir);
+        lcd.print("%");
+      } else {
+        lcd.print("Erreur");
+      }
+    }
+
+    modeAffichage = (modeAffichage + 1) % 2;
+    dernierAffichageLCD = millis();
+  }
+
+  // Moniteur série
+  if (millis() - dernierAffichageSerial > 4000) {
+    Serial.println("==== ETAT SYSTEME ====");
+
+    Serial.print("Humidite du sol: ");
+    Serial.print(pourcentageHumidite);
+    Serial.println(" %");
+    Serial.print("→ Sol ");
+    Serial.print(etatSol);
+    Serial.print(", arrosage ");
+    Serial.println(etatPompe);
+
+    Serial.print("Valeur brute capteur eau : ");
+    Serial.println(valeurEau);
+
+    Serial.print("Niveau d'eau : ");
+    Serial.println(etatEau);
+    if (etatEau == "Non connecte") {
+      Serial.println("→ Capteur non connecte ou a l'air libre");
+    } else if (etatEau == "Vide") {
+      Serial.println("→ ATTENTION : Réservoir vide !");
+    } else if (etatEau == "Moitie") {
+      Serial.println("→ Réservoir à moitié rempli");
+    } else if (etatEau == "Plein") {
+      Serial.println("→ Réservoir plein");
+    }
+
+    Serial.print("Température : ");
+    if (!isnan(temperature)) {
+      Serial.print(temperature);
+      Serial.println(" °C");
+      Serial.print("→ ");
+      Serial.println((temperature >= 15 && temperature <= 35) ? "Température bonne pour irriguer" : "Température pas idéale");
+    } else {
+      Serial.println("Erreur capteur température");
+    }
+
+    Serial.print("Humidité de l'air : ");
+    if (!isnan(humiditeAir)) {
+      Serial.print(humiditeAir);
+      Serial.println(" %");
+      Serial.print("→ ");
+      Serial.println((humiditeAir >= 30 && humiditeAir <= 70) ? "Humidité de l'air OK" : "Humidité de l'air pas idéale");
+    } else {
+      Serial.println("Erreur capteur humidité");
+    }
+
+    Serial.print("Pompe : ");
+    Serial.println(etatPompe == "ON" ? "ACTIVE" : "INACTIVE");
+    Serial.println();
+
+    dernierAffichageSerial = millis();
+  }
+
+  delay(200);
+}
+
+
+2- Données sur la météo
+
+Pour les prévisions météorologiques, j'ai utilisé l'API OpenWeatherMap (version gratuite), qui me fournit des données météo pour les 5 prochains jours.voici quelques données 
+
+
+vendredi 20 Juin 2025 à 11:02
+
+temperature= 25 °C 
+partielement nuageux 
+(min=26°C /maxi=32 °C)
+
+Humidité
+73 %
+
+Vent
+1.54 km/h
+
+Pression
+1015 hPa
+
+Température sur 5 jours
+
+Prévisions détaillées
+
+ven.               sam.       dim.          lun.         mar.
+
+Min: 26°C     Min: 23°C     Min: 22°C      Min: 22°C     Min: 22°C
+
+Max: 32°C     Max: 32°C     Max: 32°C      Max: 31°C     Max: 33°C
+
+
+ vendredi 20 juin 2025 - 13:54
+  
+température: 29°C  peu nuageux
+
+Min: 26°C / Max: 33°C 
+
+                                                   
+ven.               sam.          dim.                lun.          mar.
+
+Min: 23°C        Min: 26°C         Min: 22°C      Min: 22°C       Min: 22°C
+                                         
+Max: 33°C        Max: 32°C        Max: 33°C       Max: 32°C       Max: 33°C
+
+
+aujourd'hui (lundi 23 juin 2025 à 09:28 j'ai ceci)
+
+ Humidité
+88 %
+
+Vent
+3,09 km/h
+
+Pression
+1015 hPa
+
+
+
+
+température: 23°C  Brune
+
+Min : 23°C / Max : 33°C
+                                                   
+lun.               mard.          merc.                jeu.          vend.
+
+Min: 23°C        Min: 23°C         Min: 24°C      Min: 23°C       Min: 22°C
+                                         
+Max: 33°C        Max: 33°C        Max: 34°C       Max: 32°C       Max: 33°C
+
+------------------------------------------------------------------------------------------
+voici les différentes données que j'ai utilisé pour entrainé un model d'irrigation intelligent
+
+j'ai utilisé XGBoost (Extreme Gradient Boosting) pour entraîner ce modèle  dont l'algorithme est appelé: XGBoostClassifier
+
+
+3- Données d'entrée pour l'entraînement
+
+j'ai utilisé utilisé un fichier CSV contenant ces données capteurs et météo
+
+
+4- Entraînement du modèle
+
+ (Je ne maîtrise pas encore suffisamment ce domaine et j’ai seulement appris grâce à des ressources en ligne.) De votre côté, avec votre expertise, vous pouvez entraîner votre modèle avec l’algorithme de votre choix.
+j'ai
+
+- Nettoyé les données (vérification des NaN, types, etc.)
+
+- Séparé les variables explicatives X et la cible y
+
+- Découpé les données en train/test
+
+- Entraîné un modèle XGBoost sur ces données
+
+- Sauvegardé le modèle entraîné avec joblib
+
+
+5-  Déploiement
+Le modèle est exposé via une API FastAPI, qui reçoit les nouvelles données capteurs + météo et retourne :
+
+la probabilité d’irrigation
+
+la décision (0 ou 1)
+
+des messages explicatifs (pluie prévue, humidité, etc.)
+
+CONCLUSION
+J'ai fait du mieux que je pouvais et ça quand même fonctionné.
+
+

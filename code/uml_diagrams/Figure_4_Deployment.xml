@@ -1,0 +1,165 @@
+<mxGraphModel dx="1540" dy="956" grid="1" gridSize="14" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;       fontSize=15;fontStyle=2;whiteSpace=wrap;fontSize=14;" value="Fig. 4. Deployment Diagram — Physical Distribution of Nodes and Artifacts" vertex="1">
+      <mxGeometry height="30" width="1450" x="100" y="10" as="geometry" />
+    </mxCell>
+    <mxCell id="N1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ebf5fb;       strokeColor=#2980b9;strokeWidth=2.5;verticalAlign=top;" value="" vertex="1">
+      <mxGeometry height="400" width="420" x="50" y="60" as="geometry" />
+    </mxCell>
+    <mxCell id="N1_tag" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;       fontSize=11;fontStyle=3;fontColor=#2980b9;fontSize=14;" value="«device»" vertex="1">
+      <mxGeometry height="20" width="420" x="50" y="65" as="geometry" />
+    </mxCell>
+    <mxCell id="N1_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;       fontSize=14;fontStyle=1;fontColor=#1a1a2e;fontSize=14;" value="Arduino Uno R4" vertex="1">
+      <mxGeometry height="25" width="420" x="50" y="85" as="geometry" />
+    </mxCell>
+    <mxCell id="N1_div" parent="1" style="line;strokeColor=#2980b9;strokeWidth=1.5;" value="" vertex="1">
+      <mxGeometry height="10" width="400" x="60" y="115" as="geometry" />
+    </mxCell>
+    <mxCell id="A1a" parent="1" style="shape=mxgraph.uml.component2;whiteSpace=wrap;html=1;       fillColor=#fef5e7;strokeColor=#d35400;fontSize=14;" value="«artifact»  firmware_irrigation.ino" vertex="1">
+      <mxGeometry height="35" width="380" x="70" y="130" as="geometry" />
+    </mxCell>
+    <mxCell id="A1b" parent="1" style="shape=mxgraph.uml.component2;whiteSpace=wrap;html=1;       fillColor=#fef5e7;strokeColor=#d35400;fontSize=14;" value="«artifact»  sensors_driver.cpp" vertex="1">
+      <mxGeometry height="35" width="380" x="70" y="175" as="geometry" />
+    </mxCell>
+    <mxCell id="A1c" parent="1" style="shape=mxgraph.uml.component2;whiteSpace=wrap;html=1;       fillColor=#fef5e7;strokeColor=#d35400;fontSize=14;" value="«artifact»  DHT11_lib.h" vertex="1">
+      <mxGeometry height="35" width="380" x="70" y="220" as="geometry" />
+    </mxCell>
+    <mxCell id="S1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d6eaf8;       strokeColor=#2980b9;fontSize=14;" value="«sensor»&#xa;Soil Moisture (A1)" vertex="1">
+      <mxGeometry height="50" width="180" x="70" y="270" as="geometry" />
+    </mxCell>
+    <mxCell id="S2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d6eaf8;       strokeColor=#2980b9;fontSize=14;" value="«sensor»&#xa;DHT11 Temp/Humidity (pin 7)" vertex="1">
+      <mxGeometry height="50" width="185" x="265" y="270" as="geometry" />
+    </mxCell>
+    <mxCell id="S3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d6eaf8;       strokeColor=#2980b9;fontSize=14;" value="«sensor»&#xa;Water Level (A2)" vertex="1">
+      <mxGeometry height="50" width="180" x="70" y="335" as="geometry" />
+    </mxCell>
+    <mxCell id="S4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fadbd8;       strokeColor=#c0392b;fontSize=11;" value="«actuator»&#xa;Relay Module (pin 10)" vertex="1">
+      <mxGeometry height="50" width="185" x="265" y="335" as="geometry" />
+    </mxCell>
+    <mxCell id="N2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f8f5;       strokeColor=#1e8449;strokeWidth=2.5;verticalAlign=top;" value="" vertex="1">
+      <mxGeometry height="400" width="460" x="560" y="60" as="geometry" />
+    </mxCell>
+    <mxCell id="N2_tag" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;       fontSize=11;fontStyle=3;fontColor=#1e8449;fontSize=14;" value="«execution environment»" vertex="1">
+      <mxGeometry height="20" width="460" x="560" y="65" as="geometry" />
+    </mxCell>
+    <mxCell id="N2_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;       fontSize=14;fontStyle=1;fontColor=#1a1a2e;fontSize=14;" value="Edge Server (PC / Laptop)" vertex="1">
+      <mxGeometry height="25" width="460" x="560" y="85" as="geometry" />
+    </mxCell>
+    <mxCell id="N2_div" parent="1" style="line;strokeColor=#1e8449;strokeWidth=1.5;" value="" vertex="1">
+      <mxGeometry height="10" width="430" x="575" y="115" as="geometry" />
+    </mxCell>
+    <mxCell id="A2a" parent="1" style="shape=mxgraph.uml.component2;whiteSpace=wrap;html=1;       fillColor=#fef5e7;strokeColor=#d35400;fontSize=14;" value="«artifact»  app_irrigation.py  (FastAPI — Uvicorn ASGI)" vertex="1">
+      <mxGeometry height="35" width="420" x="580" y="130" as="geometry" />
+    </mxCell>
+    <mxCell id="A2b" parent="1" style="shape=mxgraph.uml.component2;whiteSpace=wrap;html=1;       fillColor=#fef5e7;strokeColor=#d35400;fontSize=14;" value="«artifact»  serial_reader.py  (USB listener)" vertex="1">
+      <mxGeometry height="35" width="420" x="580" y="175" as="geometry" />
+    </mxCell>
+    <mxCell id="A2c" parent="1" style="shape=mxgraph.uml.component2;whiteSpace=wrap;html=1;       fillColor=#d5f5e3;strokeColor=#1e8449;fontSize=11;" value="«artifact»  model_xgboost.pkl  (Joblib — XGBoost classifier)" vertex="1">
+      <mxGeometry height="35" width="420" x="580" y="220" as="geometry" />
+    </mxCell>
+    <mxCell id="A2d" parent="1" style="shape=mxgraph.uml.component2;whiteSpace=wrap;html=1;       fillColor=#fef5e7;strokeColor=#d35400;fontSize=14;" value="«artifact»  database.sqlite  (decision history)" vertex="1">
+      <mxGeometry height="35" width="420" x="580" y="265" as="geometry" />
+    </mxCell>
+    <mxCell id="S5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f8f5;       strokeColor=#1e8449;fontSize=14;" value="«service»  FastAPI REST&#xa;POST /api/v1/decision" vertex="1">
+      <mxGeometry height="55" width="200" x="580" y="315" as="geometry" />
+    </mxCell>
+    <mxCell id="S6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f8f5;       strokeColor=#1e8449;fontSize=11;" value="«db»  SQLite Engine&#xa;decision persistence" vertex="1">
+      <mxGeometry height="55" width="200" x="800" y="315" as="geometry" />
+    </mxCell>
+    <mxCell id="N3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fadbd8;       strokeColor=#c0392b;strokeWidth=2.5;verticalAlign=top;" value="" vertex="1">
+      <mxGeometry height="160" width="420" x="50" y="560" as="geometry" />
+    </mxCell>
+    <mxCell id="N3_tag" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;       fontSize=11;fontStyle=3;fontColor=#c0392b;fontSize=14;" value="«device»" vertex="1">
+      <mxGeometry height="20" width="420" x="50" y="565" as="geometry" />
+    </mxCell>
+    <mxCell id="N3_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;       fontSize=14;fontStyle=1;fontColor=#1a1a2e;fontSize=14;" value="Actuator (Solenoid Valve / Pump)" vertex="1">
+      <mxGeometry height="25" width="420" x="50" y="585" as="geometry" />
+    </mxCell>
+    <mxCell id="N3_div" parent="1" style="line;strokeColor=#c0392b;strokeWidth=1.5;" value="" vertex="1">
+      <mxGeometry height="10" width="400" x="60" y="615" as="geometry" />
+    </mxCell>
+    <mxCell id="A3a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fadbd8;       strokeColor=#c0392b;fontSize=14;" value="Relay channel 1 — pin 10&#xa;Safety timeout: 30 minutes max activation" vertex="1">
+      <mxGeometry height="60" width="380" x="70" y="630" as="geometry" />
+    </mxCell>
+    <mxCell id="N4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ebf5fb;       strokeColor=#2980b9;strokeWidth=2.5;verticalAlign=top;" value="" vertex="1">
+      <mxGeometry height="200" width="460" x="560" y="560" as="geometry" />
+    </mxCell>
+    <mxCell id="N4_tag" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;       fontSize=11;fontStyle=3;fontColor=#2980b9;fontSize=14;" value="«device»" vertex="1">
+      <mxGeometry height="20" width="460" x="560" y="565" as="geometry" />
+    </mxCell>
+    <mxCell id="N4_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;       fontSize=14;fontStyle=1;fontColor=#1a1a2e;fontSize=14;" value="Web Client (Browser)" vertex="1">
+      <mxGeometry height="25" width="460" x="560" y="585" as="geometry" />
+    </mxCell>
+    <mxCell id="N4_div" parent="1" style="line;strokeColor=#2980b9;strokeWidth=1.5;" value="" vertex="1">
+      <mxGeometry height="10" width="430" x="575" y="615" as="geometry" />
+    </mxCell>
+    <mxCell id="A4a" parent="1" style="shape=mxgraph.uml.component2;whiteSpace=wrap;html=1;fillColor=#fef5e7;strokeColor=#d35400;fontSize=14;" value="«artifact»  dashboard.html" vertex="1">
+      <mxGeometry height="30" width="420" x="580" y="630" as="geometry" />
+    </mxCell>
+    <mxCell id="A4b" parent="1" style="shape=mxgraph.uml.component2;whiteSpace=wrap;html=1;fillColor=#fef5e7;strokeColor=#d35400;fontSize=11;" value="«artifact»  app.js" vertex="1">
+      <mxGeometry height="30" width="200" x="580" y="670" as="geometry" />
+    </mxCell>
+    <mxCell id="A4c" parent="1" style="shape=mxgraph.uml.component2;whiteSpace=wrap;html=1;fillColor=#fef5e7;strokeColor=#d35400;fontSize=14;" value="«artifact»  styles.css" vertex="1">
+      <mxGeometry height="30" width="200" x="800" y="670" as="geometry" />
+    </mxCell>
+    <mxCell id="A4d" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ebf5fb;strokeColor=#2980b9;fontSize=11;" value="«runtime»  Chrome / Firefox (local network)" vertex="1">
+      <mxGeometry height="30" width="420" x="580" y="710" as="geometry" />
+    </mxCell>
+    <mxCell id="N5" parent="1" style="rounded=15;whiteSpace=wrap;html=1;fillColor=#f4ecf7;       strokeColor=#7d3c98;strokeWidth=2.5;dashed=1;dashPattern=8 4;verticalAlign=top;" value="" vertex="1">
+      <mxGeometry height="230" width="380" x="1110" y="60" as="geometry" />
+    </mxCell>
+    <mxCell id="N5_tag" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;       fontSize=11;fontStyle=3;fontColor=#7d3c98;fontSize=14;" value="«external service»" vertex="1">
+      <mxGeometry height="20" width="380" x="1110" y="65" as="geometry" />
+    </mxCell>
+    <mxCell id="N5_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;       fontSize=14;fontStyle=1;fontColor=#7d3c98;fontSize=14;" value="OpenWeatherMap API" vertex="1">
+      <mxGeometry height="25" width="380" x="1110" y="85" as="geometry" />
+    </mxCell>
+    <mxCell id="N5_div" parent="1" style="line;strokeColor=#7d3c98;strokeWidth=1.5;dashed=1;" value="" vertex="1">
+      <mxGeometry height="10" width="350" x="1125" y="115" as="geometry" />
+    </mxCell>
+    <mxCell id="A5a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4ecf7;strokeColor=#7d3c98;fontSize=14;" value="/data/2.5/forecast  (5-day, 3-hour resolution)" vertex="1">
+      <mxGeometry height="35" width="340" x="1130" y="130" as="geometry" />
+    </mxCell>
+    <mxCell id="A5b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4ecf7;strokeColor=#7d3c98;fontSize=11;" value="Response: JSON (precipitation, humidity, temperature)" vertex="1">
+      <mxGeometry height="35" width="340" x="1130" y="175" as="geometry" />
+    </mxCell>
+    <mxCell id="A5c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4ecf7;strokeColor=#7d3c98;fontSize=14;" value="Protocol: HTTPS GET — port 443" vertex="1">
+      <mxGeometry height="35" width="340" x="1130" y="220" as="geometry" />
+    </mxCell>
+    <mxCell id="C1" edge="1" parent="1" source="N1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1a1a2e;strokeWidth=2.5;       endArrow=block;startArrow=block;startFill=0;endFill=0;       fontSize=11;fontStyle=1;align=center;fontSize=14;" target="N2" value="USB Serial&#xa;9,600 baud / JSON">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="C2" edge="1" parent="1" source="N2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2980b9;strokeWidth=2;       endArrow=block;startArrow=block;startFill=0;endFill=0;       fontSize=11;fontStyle=1;align=center;fontSize=14;" target="N4" value="HTTP / WebSocket&#xa;(real-time dashboard)">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="C3" edge="1" parent="1" source="N2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7d3c98;strokeWidth=2;       endArrow=block;startArrow=block;startFill=0;endFill=0;       fontSize=11;fontStyle=1;align=center;fontSize=14;" target="N5" value="HTTPS / REST&#xa;GET /forecast">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="C4" edge="1" parent="1" source="N1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#c0392b;strokeWidth=2;       endArrow=block;endFill=1;startArrow=none;       fontSize=11;fontStyle=1;align=center;fontSize=14;" target="N3" value="GPIO / PWM&#xa;pin 10">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="leg_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#dee2e6;strokeWidth=1;" value="" vertex="1">
+      <mxGeometry height="154" width="954" x="280" y="784" as="geometry" />
+    </mxCell>
+    <mxCell id="leg_t" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;fontStyle=1;" value="Legend" vertex="1">
+      <mxGeometry height="20" width="80" x="295" y="798" as="geometry" />
+    </mxCell>
+    <mxCell id="leg1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;" value="Solid rounded box = Physical device (« device »)" vertex="1">
+      <mxGeometry height="20" width="320" x="295" y="834" as="geometry" />
+    </mxCell>
+    <mxCell id="leg2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;" value="Green box = Execution environment (« execution environment »)" vertex="1">
+      <mxGeometry height="20" width="360" x="295" y="896" as="geometry" />
+    </mxCell>
+    <mxCell id="leg3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;" value="Purple dashed box = External cloud service (« external service »)" vertex="1">
+      <mxGeometry height="20" width="380" x="820" y="834" as="geometry" />
+    </mxCell>
+    <mxCell id="leg4" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;" value="Orange tab = Deployed artifact (« artifact »)" vertex="1">
+      <mxGeometry height="20" width="300" x="820" y="868" as="geometry" />
+    </mxCell>
+    <mxCell id="leg5" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;" value="Double-headed arrow = Bidirectional communication path with protocol" vertex="1">
+      <mxGeometry height="20" width="430" x="295" y="868" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>
