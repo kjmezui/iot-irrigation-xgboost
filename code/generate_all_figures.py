@@ -35,10 +35,12 @@ from sklearn.svm import SVC
 import joblib
 
 # ── PATHS ─────────────────────────────────────────────────────────────────────
-BASE_DIR = Path(__file__).resolve().parent
-DATA_PATH = BASE_DIR / "irrigation_dataset_v2.csv"
-OUT_DIR   = BASE_DIR / "figures"
-OUT_DIR.mkdir(exist_ok=True)
+BASE_DIR   = Path(__file__).resolve().parents[1]
+DATA_PATH  = BASE_DIR / "data" / "irrigation_dataset_v2.csv"
+OUT_DIR    = BASE_DIR / "figures"
+MODEL_DIR  = BASE_DIR / "models"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
 # ── STYLE ─────────────────────────────────────────────────────────────────────
 plt.rcParams.update({
@@ -88,7 +90,7 @@ xgb = XGBClassifier(
     verbosity=0,
 )
 xgb.fit(X_train, y_train)
-joblib.dump(xgb, BASE_DIR / "xgboost_irrigation_model.joblib")
+joblib.dump(xgb, MODEL_DIR / "xgboost_irrigation_model.joblib")
 
 y_pred      = xgb.predict(X_test)
 y_prob      = xgb.predict_proba(X_test)[:, 1]

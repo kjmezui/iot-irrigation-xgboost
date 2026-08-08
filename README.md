@@ -11,7 +11,7 @@ This repository contains the complete code, dataset, and figures supporting the 
 >
 > Kevin MEZUI, Vivien Armel EYANGOLO
 >
-> *Submitted to Sensors (MDPI), 2026*
+> *Submitted to IEEE Internet of Things Journal, 2026*
 
 The system integrates three IoT sensors (soil moisture, air temperature, water level) with real-time weather forecasts from the OpenWeatherMap API, and deploys an XGBoost binary classifier via a FastAPI REST endpoint on an Arduino Uno R4 prototype.
 
@@ -78,13 +78,14 @@ pip install -r requirements.txt
 
 Key dependencies:
 ```
-xgboost>=1.7.0
-scikit-learn>=1.0.0
-pandas>=1.4.0
-numpy>=1.21.0
-matplotlib>=3.5.0
-seaborn>=0.11.0
-joblib>=1.1.0
+joblib==1.5.3
+matplotlib==3.11.1
+numpy==2.5.1
+pandas==3.0.5
+scikit-learn==1.9.0
+scipy==1.18.0
+seaborn==0.13.2
+xgboost==3.4.0
 ```
 
 ### Step 1 — Generate the dataset
@@ -134,11 +135,11 @@ are available in code/uml_diagrams/. To regenerate:
 |---|---|
 | Accuracy | 0.9677 |
 | F1-score (weighted) | 0.9672 |
-| ROC-AUC | 0.9318 |
-| Average Precision | 0.9328 |
-| Cross-validation F1 | 0.9587 ± 0.0186 |
+| ROC-AUC | 0.9331 |
+| Average Precision | 0.9691 |
+| Cross-validation F1 | 0.9547 ± 0.0156 |
 
-XGBoost outperformed all five comparison algorithms (Logistic Regression, Decision Tree, Random Forest, KNN, SVM) across eight evaluation metrics including MCC, Cohen's Kappa, and Balanced Accuracy.
+XGBoost, Random Forest, and KNN all achieve similar classification performance on the held-out test set (weighted F1 = 0.967). XGBoost was chosen for deployment due to its compact serialized model, regularized objective, and native support for mixed feature types - qualities advantageous for embedded inference.
 
 ---
 
@@ -169,7 +170,7 @@ If you use this code or dataset in your research, please cite:
 ```
 MEZUI K, EYANGOLO VA (2026) An IoT-Based Smart Irrigation System 
 with XGBoost Binary Classification and UML Formal Modeling: 
-Design and Prototype Validation. Sensors (MDPI).
+Design and Prototype Validation. IEEE Internet of Things.
 ```
 
 ---
@@ -182,7 +183,7 @@ This project is licensed under the MIT License.
 
 ## Contact
 
-**Corresponding author:** Vivien Armel EYANGOLO
-Faculty of Applied Sciences, Denis Sassou Nguesso University
-Brazzaville, Republic of Congo
-vivieneyangolo@yahoo.fr
+**Corresponding author:** Kevin MEZUI
+Independent Researcher
+Paris, France
+kjmezui@gmail.com
